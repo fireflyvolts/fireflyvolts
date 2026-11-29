@@ -137,6 +137,8 @@
   --color-line: #d5dce5;
   --color-cloud: #f4f7fb;
   --color-signal: #f5a524;
+  /* Failure lines in the situation charts (equipment off, spikes, peaks CFE charges). */
+  --color-fault: #e5484d;
 }
 
 /* Technical grid backgrounds used on dark bands and light panels. */

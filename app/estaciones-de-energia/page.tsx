@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { BatteryCharging, CloudLightning, Home, Laptop, PlugZap, ShieldCheck, Store, Sun, Tent, Timer, VolumeX, Zap } from 'lucide-react'
+import { BatteryCharging, ShieldCheck, Sun, Timer, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { formatPrice, hasPrice, itemBySlug } from '@/lib/catalog'
 import { PowerStationCalculator } from '@/components/calculators/power-station-calculator'
@@ -8,6 +8,7 @@ import { PhotoGallery, PhotoPlaceholder, ProofBar } from '@/components/site/plac
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { CalculatorCard, FeatureGrid, LandingHero, QuoteSection, Section, SectionHeading, SituationGrid, SpecStrip, Steps } from '@/components/site/landing'
+import { HouseBackupScene } from '@/components/site/scenes'
 import { sectors } from '@/lib/sectors'
 
 /** Every situation across the sectors that an EcoPower station solves. */
@@ -28,7 +29,7 @@ const lineup = [
     watts: '800 W',
     solar: '200 W',
     weight: '6.5 kg',
-    use: 'Módem, laptop, focos y ventilador. Home office y cortes cortos.',
+    use: 'Internet, laptop y focos.',
   },
   {
     model: 'MG+13-1800LI',
@@ -36,7 +37,7 @@ const lineup = [
     watts: '1,800 W',
     solar: '500 W',
     weight: '11.6 kg',
-    use: 'Refrigerador, TV e internet. La más versátil para casa.',
+    use: 'Refri, tele e internet.',
   },
   {
     model: 'MG+13-2400IL',
@@ -44,7 +45,7 @@ const lineup = [
     watts: '2,400 W',
     solar: '1,200 W',
     weight: '21.6 kg',
-    use: 'Casa completa en lo básico o un negocio pequeño. IP54.',
+    use: 'Lo básico de la casa. IP54.',
   },
   {
     model: 'MG+13-3600IL',
@@ -52,7 +53,7 @@ const lineup = [
     watts: '3,600 W',
     solar: '2,000 W',
     weight: '42 kg',
-    use: 'Negocio o casa grande. Con ruedas y ampliable hasta 11,520 Wh.',
+    use: 'Casa grande o negocio. Ampliable.',
   },
 ]
 
@@ -63,24 +64,11 @@ const versus = [
   { power: 'MG+13-3600IL', eco: 'DELTA PRO', edge: '240 Wh más de batería, 2,000 W solares contra 1,600 W y transferencia UPS menor a 10 ms contra 20 ms.' },
 ]
 
-const reasons = [
-  { icon: CloudLightning, title: 'Tormentas y huracanes', text: 'En temporada de lluvias los cortes en Mérida pueden durar horas. Tú decides qué se queda encendido.' },
-  { icon: VolumeX, title: 'Sin ruido ni gasolina', text: 'A diferencia de una planta, funciona dentro de la casa: no hace ruido, no huele y no necesita combustible.' },
-  { icon: PlugZap, title: 'Sin instalación', text: 'Llega cargada. La conectas a la pared y tus equipos a ella. Si se va la luz, cambia sola.' },
-]
-
 const features = [
-  { icon: Timer, title: 'Función UPS', text: 'Transfiere en menos de 10 ms: el módem y la computadora no se apagan.' },
-  { icon: Sun, title: 'Carga solar', text: 'Con paneles portátiles se recarga durante el día, aunque la luz tarde en volver.' },
-  { icon: ShieldCheck, title: 'Batería LiFePO4', text: 'La química más segura y duradera: de 3,500 a más de 4,000 ciclos de carga.' },
-  { icon: Zap, title: 'Onda senoidal pura', text: 'Energía tan limpia como la de la pared. Segura para refrigerador, CPAP y electrónica.' },
-]
-
-const uses = [
-  { icon: Home, title: 'Casa', text: 'Refrigerador, ventiladores, internet y luz mientras regresa la corriente.' },
-  { icon: Laptop, title: 'Home office', text: 'Sigue en tu videollamada aunque se vaya la luz en toda la colonia.' },
-  { icon: Store, title: 'Comercio', text: 'Terminal, caja, cámaras e internet: no dejes de cobrar.' },
-  { icon: Tent, title: 'Rancho, playa y obra', text: 'Energía donde no llega la red, con recarga solar.' },
+  { icon: Timer, title: 'Función UPS', text: 'Entra sola en menos de 10 ms.' },
+  { icon: Sun, title: 'Carga solar', text: 'Se recarga con paneles.' },
+  { icon: ShieldCheck, title: 'LiFePO4', text: 'Más de 3,500 ciclos.' },
+  { icon: Zap, title: 'Senoidal pura', text: 'Segura para refri y CPAP.' },
 ]
 
 export default function EstacionesPage() {
@@ -93,8 +81,9 @@ export default function EstacionesPage() {
           eyebrow="EcoPower · Estaciones de energía"
           title="Se va la luz."
           highlight="Tú sigues."
-          lead="Baterías portátiles EcoPower de 512 a 3,840 Wh con contactos normales. Mantienen tu refrigerador, ventiladores e internet encendidos durante el apagón, sin planta, sin ruido y sin instalación."
-          bullets={['Cambio automático en menos de 10 ms', 'Recarga con la luz o con paneles solares', 'Batería LiFePO4 de más de 3,500 ciclos']}
+          lead="Baterías portátiles de 512 a 3,840 Wh. Tu refri, ventiladores e internet siguen prendidos, sin ruido ni instalación."
+          bullets={['Entra sola en menos de 10 ms', 'Se recarga con luz o paneles', 'Batería LiFePO4']}
+          photo="Foto: EcoPower Power-All junto al refri"
           aside={
             <CalculatorCard eyebrow="Calculadora" title="¿Cuántas horas me aguanta?">
               <PowerStationCalculator />
@@ -117,19 +106,19 @@ export default function EstacionesPage() {
         </section>
 
         <Section>
-          <SectionHeading eyebrow="Situaciones" title="Para cuando la luz tarda en volver." text="Lo que nos cuentan de los apagones en Mérida y cómo lo resuelve una EcoPower." />
+          <SectionHeading eyebrow="Ejemplo · Pruébalo" title="Tu casa cuando se va la luz." />
+          <HouseBackupScene />
+        </Section>
+
+        <Section tone="muted">
+          <SectionHeading eyebrow="¿Te suena?" title="Para cuando la luz tarda en volver." />
           <SituationGrid items={stationSituations} />
         </Section>
 
         <ProofBar testimonial={{ quote: 'Con el último apagón el refri y el internet siguieron como si nada. Los niños ni se dieron cuenta.', author: 'Nombre del cliente · Casa en Mérida' }} />
 
-        <Section tone="muted">
-          <SectionHeading eyebrow="Por qué ahora" title="Los apagones no avisan." />
-          <FeatureGrid items={reasons} />
-        </Section>
-
         <Section>
-          <SectionHeading eyebrow="Modelos" title="Cuatro tamaños. Elige por lo que conectas." text="Todas con contactos de 120 V, USB-A, USB-C, monitoreo desde la app y función UPS." />
+          <SectionHeading eyebrow="Modelos" title="Cuatro tamaños." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {lineup.map((item) => (
               <article key={item.model} className="flex flex-col rounded-[3px] border border-line bg-white p-6 shadow-sm">
@@ -163,7 +152,7 @@ export default function EstacionesPage() {
         </Section>
 
         <Section tone="dark">
-          <SectionHeading eyebrow="Frente a EcoFlow" title="Mismo uso, más equipo." tone="dark" text="Cada Power-All contra su equivalente de EcoFlow, según las fichas técnicas de ambos fabricantes." />
+          <SectionHeading eyebrow="Frente a EcoFlow" title="Mismo uso, más equipo." tone="dark" />
           <div className="mt-12 overflow-x-auto rounded-[3px] border border-white/10">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-white/[0.04] font-mono text-xs uppercase tracking-[0.14em] text-white/50">
@@ -191,19 +180,14 @@ export default function EstacionesPage() {
           <FeatureGrid items={features} columns={4} />
         </Section>
 
-        <Section tone="muted">
-          <SectionHeading eyebrow="Para qué sirve" title="Donde necesites luz." />
-          <FeatureGrid items={uses} columns={4} />
-        </Section>
-
         <Section tone="dark">
           <SectionHeading eyebrow="Cómo comprar" title="De la calculadora a tu casa." tone="dark" />
           <Steps
             items={[
-              { title: 'Calcula', text: 'Dinos qué quieres mantener encendido y cuántas horas.' },
-              { title: 'Confirmamos', text: 'Revisamos tus equipos por WhatsApp y te mandamos el modelo y precio.' },
-              { title: 'Entrega', text: 'Te la llevamos cargada en Mérida y te enseñamos a usarla.' },
-              { title: 'Crece', text: 'Agrega paneles solares o baterías de expansión cuando quieras.' },
+              { title: 'Calcula', text: 'Qué y cuántas horas.' },
+              { title: 'Confirmamos', text: 'Modelo y precio por WhatsApp.' },
+              { title: 'Entrega', text: 'Cargada, en Mérida.' },
+              { title: 'Crece', text: 'Agrega paneles o baterías.' },
             ]}
           />
         </Section>
@@ -219,7 +203,7 @@ export default function EstacionesPage() {
           product="estaciones"
           origin="Landing estaciones de energía - formulario"
           title="Cotiza tu estación."
-          text="Mándanos tu cálculo o la lista de lo que quieres conectar. Te respondemos con modelo, precio y tiempo de entrega."
+          text="Mándanos tu cálculo o lo que quieres conectar. Te respondemos con modelo y precio."
         />
       </main>
       <SiteFooter />

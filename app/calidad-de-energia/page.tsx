@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 }
 
 const measures = [
-  { icon: Waves, title: 'Variaciones de voltaje', text: 'Bajones, altos y transitorios registrados durante días de operación real.' },
-  { icon: Activity, title: 'Armónicos', text: 'La distorsión que calienta cables y transformadores y daña tarjetas de control.' },
-  { icon: Gauge, title: 'Factor de potencia', text: 'Lo que CFE te cobra como penalización y cómo corregirlo.' },
-  { icon: Zap, title: 'Demanda y desbalance', text: 'Cuánto pide tu instalación, en qué horario y si las fases están parejas.' },
+  { icon: Waves, title: 'Variaciones de voltaje', text: 'Bajones, altos y transitorios.' },
+  { icon: Activity, title: 'Armónicos', text: 'Lo que daña tarjetas de control.' },
+  { icon: Gauge, title: 'Factor de potencia', text: 'La multa de la CFE.' },
+  { icon: Zap, title: 'Demanda y desbalance', text: 'Cuánto, cuándo y en qué fase.' },
 ]
 
 const sectors = [
-  { icon: Hospital, title: 'Hospitales y clínicas', text: 'Imagenología y equipo sensible donde una falla cuesta millones.' },
-  { icon: Hotel, title: 'Hoteles', text: 'Muchos aires, bombas y elevadores trabajando al mismo tiempo.' },
-  { icon: Factory, title: 'Plantas y bodegas', text: 'Motores y variadores que generan armónicos y disparos.' },
+  { icon: Hospital, title: 'Hospitales y clínicas', text: 'Imagenología y equipo sensible.' },
+  { icon: Hotel, title: 'Hoteles', text: 'Aires, bombas y elevadores.' },
+  { icon: Factory, title: 'Plantas y bodegas', text: 'Motores y variadores.' },
 ]
 
 export default function CalidadPage() {
@@ -37,8 +37,9 @@ export default function CalidadPage() {
           eyebrow="Diagnóstico · Calidad de energía"
           title="Mide antes de comprar."
           highlight="Encuentra la falla real."
-          lead="Instalamos un analizador de redes en tu tablero y registramos cómo se comporta tu energía en operación real. Sales con un reporte y un plan, no con una corazonada."
-          bullets={['Medición con analizador de redes', 'Reporte con hallazgos y prioridades', 'Plan de corrección con costos']}
+          lead="Dejamos un analizador en tu tablero y te entregamos un reporte con un plan."
+          bullets={['Analizador de redes', 'Reporte claro', 'Plan con costos']}
+          photo="Foto: analizador de redes en un tablero"
           aside={
             <CalculatorCard eyebrow="Autodiagnóstico" title="¿Tu instalación tiene problemas?">
               <PowerQualityQuiz />
@@ -49,7 +50,7 @@ export default function CalidadPage() {
         <ProofBar testimonial={{ quote: 'El estudio encontró armónicos que nadie había visto. Corregimos eso y dejamos de quemar tarjetas de control.', author: 'Nombre del cliente · Planta en Yucatán' }} />
 
         <Section tone="muted">
-          <SectionHeading eyebrow="Qué medimos" title="Lo que no se ve, pero se paga." text="Cuatro mediciones que explican la mayoría de los equipos dañados, disparos y recibos inflados." />
+          <SectionHeading eyebrow="Qué medimos" title="Lo que no se ve, pero se paga." />
           <FeatureGrid items={measures} columns={4} />
         </Section>
 
@@ -57,10 +58,10 @@ export default function CalidadPage() {
           <SectionHeading eyebrow="Cómo funciona" title="De la medición al plan." tone="dark" />
           <Steps
             items={[
-              { title: 'Visita', text: 'Revisamos tablero, cargas principales y recibo de CFE.' },
-              { title: 'Medición', text: 'Dejamos el analizador registrando durante tu operación normal.' },
-              { title: 'Reporte', text: 'Hallazgos explicados en claro, con gráficas y prioridades.' },
-              { title: 'Plan', text: 'Qué corregir primero: regulación, filtros, UPS, BESS o la instalación.' },
+              { title: 'Visita', text: 'Tablero y recibo.' },
+              { title: 'Medición', text: 'Días de operación real.' },
+              { title: 'Reporte', text: 'Gráficas y prioridades.' },
+              { title: 'Plan', text: 'Qué corregir primero.' },
             ]}
           />
         </Section>
@@ -84,7 +85,7 @@ export default function CalidadPage() {
           product="calidad"
           origin="Landing calidad de energía - formulario"
           title="Agenda tu estudio."
-          text="Cuéntanos qué está fallando. Te proponemos fecha de visita y alcance de la medición."
+          text="Cuéntanos qué está fallando y te proponemos fecha de visita."
         />
       </main>
       <SiteFooter />

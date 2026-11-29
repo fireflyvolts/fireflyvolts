@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 }
 
 const trust = [
-  { icon: ShieldCheck, title: 'Garantía de fábrica', text: 'Equipos Power-All fabricados por Grupo Precisión Control.' },
-  { icon: Truck, title: 'Entrega en Mérida', text: 'Te lo llevamos y lo dejamos funcionando.' },
-  { icon: MessageCircle, title: 'Asesoría por WhatsApp', text: 'Antes y después de comprar, con un técnico.' },
-  { icon: Wrench, title: 'Instalación opcional', text: 'Para reguladores, supresores de tablero y UPS.' },
+  { icon: ShieldCheck, title: 'Garantía de fábrica', text: 'Power-All.' },
+  { icon: Truck, title: 'Entrega en Mérida', text: 'Lo dejamos funcionando.' },
+  { icon: MessageCircle, title: 'Asesoría', text: 'Por WhatsApp, con un técnico.' },
+  { icon: Wrench, title: 'Instalación', text: 'Opcional.' },
 ]
 
 const guides = [
@@ -41,9 +41,6 @@ export default async function TiendaPage({ searchParams }: { searchParams: Promi
             <h1 className="mt-5 max-w-4xl font-display text-[2.8rem] font-extrabold leading-[0.95] tracking-[-0.015em] font-condensed md:text-6xl lg:text-[4.5rem]">
               Compra directo. <span className="text-brand-soft">Te lo entregamos funcionando.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-haze">
-              Estaciones EcoPower, UPS, reguladores y baterías para tu casa o negocio. Precio claro, garantía de fábrica y un técnico que te contesta.
-            </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {trust.map((item) => (
                 <div key={item.title} className="flex gap-3 rounded-[2px] border border-white/15 bg-white/[0.04] p-4">
@@ -89,9 +86,7 @@ export default async function TiendaPage({ searchParams }: { searchParams: Promi
             <div className="max-w-2xl">
               <Building2 className="h-10 w-10 text-brand-soft" />
               <h2 className="font-display mt-5 text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">¿Es para tu empresa?</h2>
-              <p className="mt-4 text-lg leading-8 text-white/65">
-                UPS trifásicos, baterías BESS, estudios de calidad de energía y Power Glass se cotizan por proyecto, con visita y diagnóstico.
-              </p>
+              <p className="mt-4 text-lg leading-8 text-white/65">BESS, UPS trifásicos y estudios se cotizan por proyecto.</p>
             </div>
             <Link href="/#soluciones" className="font-display inline-flex h-14 shrink-0 items-center rounded-[2px] bg-brand-soft px-6 font-extrabold text-navy transition hover:bg-brand-200">
               Ver soluciones para empresas

@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Mail, MapPin, MessageCircle, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { QuoteForm } from '@/components/home/quote-form'
 import { SALES_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/contact'
-import { productById, type ProductId } from '@/lib/products'
+import type { ProductId } from '@/lib/products'
 import type { Situation } from '@/lib/sectors'
+import { PhotoPlaceholder } from './placeholders'
+import { SituationVisual, visualMeta } from './situation-visuals'
 
 /**
  * Building blocks shared by every page so the whole site keeps the industrial Firefly look:
@@ -36,6 +38,7 @@ export function LandingHero({
   lead,
   bullets,
   aside,
+  photo,
 }: {
   icon: LucideIcon
   eyebrow: string
@@ -44,6 +47,8 @@ export function LandingHero({
   lead: string
   bullets: string[]
   aside: ReactNode
+  /** Photo slot under the bullets, shown on previews until the real photo arrives. */
+  photo?: string
 }) {
   return (
     <section className="relative overflow-hidden grid-dark text-white">
@@ -66,6 +71,7 @@ export function LandingHero({
               </span>
             ))}
           </div>
+          {photo && <PhotoPlaceholder label={photo} className="mt-10 hidden aspect-[16/9] lg:block" />}
         </div>
         {aside}
       </div>
@@ -99,7 +105,7 @@ export function Section({ children, tone = 'white', id }: { children: ReactNode;
   )
 }
 
-export type Feature = { icon: LucideIcon; title: string; text: string; tag?: string }
+export type Feature = { icon: LucideIcon; title: string; text?: string; tag?: string }
 
 export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?: 2 | 3 | 4 }) {
   const cols = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' }
@@ -112,14 +118,54 @@ export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?
             {item.tag && <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-steel">{item.tag}</span>}
           </div>
           <h3 className="mt-6 font-display text-xl font-bold leading-tight text-navy">{item.title}</h3>
-          <p className="mt-2 leading-7 text-steel">{item.text}</p>
+          {item.text && <p className="mt-1 text-sm leading-6 text-steel">{item.text}</p>}
         </div>
       ))}
     </div>
   )
 }
 
-export function Steps({ items, tone = 'dark' }: { items: { title: string; text: string }[]; tone?: 'light' | 'dark' }) {
+/** Product or line cards with a photo slot on top (photo shows on previews only), a tag, a title and one line. */
+export function PhotoCards({ items, tone = 'light' }: { items: { photo: string; tag?: string; title: string; text?: string; href?: string }[]; tone?: 'light' | 'dark' }) {
+  const dark = tone === 'dark'
+  const cols = items.length >= 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : items.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:max-w-4xl'
+  return (
+    <div className={`mt-10 grid gap-4 ${cols}`}>
+      {items.map((item) => {
+        const body = (
+          <>
+            <PhotoPlaceholder label={item.photo} className="aspect-[4/3] m-3 mb-0" />
+            <div className="flex-1 p-5">
+              {item.tag && <p className={`font-mono text-xs font-semibold uppercase tracking-[0.12em] ${dark ? 'text-brand-soft' : 'text-brand-ink'}`}>{item.tag}</p>}
+              <h3 className={`mt-2 font-display text-2xl font-extrabold leading-tight font-semicondensed ${dark ? 'text-white' : 'text-navy'}`}>{item.title}</h3>
+              {item.text && <p className={`mt-1 text-sm leading-6 ${dark ? 'text-haze' : 'text-steel'}`}>{item.text}</p>}
+            </div>
+          </>
+        )
+        const className = `flex flex-col overflow-hidden rounded-[2px] border ${dark ? 'border-white/15 bg-white/[0.04]' : 'border-line bg-white'}`
+        return item.href ? (
+          <Link key={item.title} href={item.href} className={`${className} transition hover:border-brand`}>
+            {body}
+          </Link>
+        ) : (
+          <div key={item.title} className={className}>
+            {body}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** The four steps every page uses, in three or four words each. */
+export const workSteps = [
+  { title: 'Diagnóstico', text: 'Sin costo, en tu lugar.' },
+  { title: 'Propuesta', text: 'Equipo a tu medida.' },
+  { title: 'Instalación', text: 'Probado y funcionando.' },
+  { title: 'Soporte', text: 'Aquí en Mérida.' },
+]
+
+export function Steps({ items, tone = 'dark' }: { items: { title: string; text?: string }[]; tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark'
   return (
     <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -127,7 +173,7 @@ export function Steps({ items, tone = 'dark' }: { items: { title: string; text: 
         <div key={step.title} className={`rounded-[2px] border p-6 ${dark ? 'border-white/15 bg-white/[0.04]' : 'border-line bg-white'}`}>
           <span className={`font-mono text-sm font-semibold tracking-[0.14em] ${dark ? 'text-brand-soft' : 'text-brand-ink'}`}>/ 0{index + 1}</span>
           <h3 className={`mt-5 font-display text-2xl font-bold ${dark ? 'text-white' : 'text-navy'}`}>{step.title}</h3>
-          <p className={`mt-2 leading-7 ${dark ? 'text-haze' : 'text-steel'}`}>{step.text}</p>
+          {step.text && <p className={`mt-1 text-sm leading-6 ${dark ? 'text-haze' : 'text-steel'}`}>{step.text}</p>}
         </div>
       ))}
     </div>
@@ -150,32 +196,39 @@ export function SpecStrip({ items, tone = 'light' }: { items: { label?: string; 
   )
 }
 
-/** "Lo que pasa → por qué → qué hacemos" cards. Each one sends the visitor to the tool that solves it. */
+/** "¿Te ha pasado?" cards: a short headline, a chart of the problem against the fix, and what solves it. */
 export function SituationGrid({ items }: { items: Situation[] }) {
+  const columns = items.length >= 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : items.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:max-w-4xl'
   return (
-    <div className="mt-10 grid gap-4 md:grid-cols-2">
-      {items.map((item, index) => (
-        <article key={item.problem} className="flex flex-col rounded-[2px] border border-line bg-white">
-          <div className="border-b border-line bg-cloud px-6 py-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">Situación {String(index + 1).padStart(2, '0')}</p>
-            <h3 className="mt-2 font-display text-2xl font-bold leading-tight text-navy">“{item.problem}”</h3>
-          </div>
-          <div className="grid flex-1 gap-4 px-6 py-5">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-steel">Por qué pasa</p>
-              <p className="mt-1 leading-7 text-steel">{item.cause}</p>
+    <div className={`mt-10 grid gap-4 ${columns}`}>
+      {items.map((item, index) => {
+        const meta = visualMeta[item.visual.kind]
+        return (
+          <article key={item.problem} className="flex flex-col rounded-[2px] border border-line bg-white">
+            <div className="flex items-center justify-between gap-3 px-5 pt-5">
+              <span className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-ink">
+                <meta.icon className="h-4 w-4" /> {meta.tag}
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-mist">{String(index + 1).padStart(2, '0')}</span>
             </div>
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-steel">Qué hacemos · {productById[item.product].short}</p>
-              <p className="mt-1 leading-7 text-ink">{item.solution}</p>
+            <h3 className="flex-1 px-5 pt-3 font-display text-[1.7rem] font-extrabold leading-[1.02] text-navy font-condensed">{item.problem}</h3>
+            <div className="px-5 pt-4">
+              <SituationVisual visual={item.visual} product={item.product} />
             </div>
-          </div>
-          <Link href={item.cta.href} className="group flex items-center justify-between border-t border-line px-6 py-4 font-display font-bold text-brand-ink transition hover:bg-brand-50">
-            {item.cta.label}
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </Link>
-        </article>
-      ))}
+            <Link
+              href={item.cta.href}
+              aria-label={item.cta.label}
+              className="group mt-5 flex min-h-[4.75rem] items-center justify-between gap-3 border-t border-line px-5 py-4 transition hover:bg-brand-50"
+            >
+              <span>
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-steel">Lo resuelve</span>
+                <span className="font-display font-bold leading-tight text-navy">{item.fix}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-brand-ink transition group-hover:translate-x-1" />
+            </Link>
+          </article>
+        )
+      })}
     </div>
   )
 }

@@ -15,6 +15,8 @@ export type Product = {
   ticket: 'Proyecto' | 'Cierre rápido' | 'Diagnóstico'
   /** The four products Firefly leads with. The rest live under "Más soluciones". */
   main?: boolean
+  /** Caption of the photo slot shown on previews until the real photo arrives. */
+  photo: string
 }
 
 export const products: Product[] = [
@@ -31,6 +33,7 @@ export const products: Product[] = [
     href: '/ups',
     ticket: 'Cierre rápido',
     main: true,
+    photo: 'Foto: UPS Power-All instalado',
   },
   {
     id: 'estaciones',
@@ -45,6 +48,7 @@ export const products: Product[] = [
     href: '/estaciones-de-energia',
     ticket: 'Cierre rápido',
     main: true,
+    photo: 'Foto: EcoPower junto al refri',
   },
   {
     id: 'reguladores',
@@ -59,6 +63,7 @@ export const products: Product[] = [
     href: '/reguladores',
     ticket: 'Cierre rápido',
     main: true,
+    photo: 'Foto: regulador junto al tablero',
   },
   {
     id: 'bess',
@@ -73,6 +78,7 @@ export const products: Product[] = [
     href: '/bess',
     ticket: 'Proyecto',
     main: true,
+    photo: 'Foto: BESS PowerVault instalado',
   },
   {
     id: 'calidad',
@@ -86,6 +92,7 @@ export const products: Product[] = [
     tool: 'Autodiagnóstico en 6 preguntas',
     href: '/calidad-de-energia',
     ticket: 'Diagnóstico',
+    photo: 'Foto: analizador de redes en un tablero',
   },
   {
     id: 'power-glass',
@@ -99,6 +106,7 @@ export const products: Product[] = [
     tool: 'Calculadora de ahorro por m²',
     href: '/power-glass',
     ticket: 'Proyecto',
+    photo: 'Foto: fachada con Power Glass',
   },
 ]
 
