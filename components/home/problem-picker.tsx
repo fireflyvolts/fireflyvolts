@@ -67,7 +67,7 @@ const problems: { id: string; icon: LucideIcon; label: string; result?: Recommen
     result: {
       product: 'Baterías BESS (peak shaving)',
       why: 'Si tu recibo trae cargo por demanda, las baterías recortan el pico que la CFE te cobra. Calcula tu ahorro con tu recibo.',
-      primary: { label: 'Calcular mi ahorro', href: '/bess' },
+      primary: { label: 'Analizar mi recibo', href: '/bess#diagnostico' },
       secondary: { label: 'Ver soluciones para empresas', href: '/empresas' },
     },
   },

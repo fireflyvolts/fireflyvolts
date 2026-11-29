@@ -89,7 +89,7 @@ export default function HomePage() {
                     Ver solución <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </Link>
                   <Link
-                    href={`${product.href ?? '/'}${product.id === 'ups' ? '#cuestionario' : product.id === 'bess' ? '' : '#calculadora'}`}
+                    href={`${product.href ?? '/'}${product.id === 'ups' ? '#cuestionario' : product.id === 'bess' ? '#diagnostico' : '#calculadora'}`}
                     className="group flex items-center justify-between gap-2 border-t border-line bg-navy px-6 py-4 font-display font-bold text-white transition hover:bg-brand-ink sm:border-l sm:border-t-0"
                   >
                     {product.tool} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

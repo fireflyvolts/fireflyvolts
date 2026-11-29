@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Archivo, Geist, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { MetaPixel } from '@/components/meta-pixel'
@@ -12,7 +12,6 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex-sans' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-plex-mono' })
 /** Kept only for the BESS ads landing, which keeps its original look. */
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.fireflyvolts.com'),
@@ -69,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} ${geist.variable}`}>
+    <html lang="es" className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <head>
         <Script
           async

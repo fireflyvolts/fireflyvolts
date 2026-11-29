@@ -446,3 +446,116 @@ export function VoltageScene({ place = 'shop' }: { place?: 'shop' | 'home' }) {
     />
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* Empresa + BESS (peak shaving)                                       */
+/* ------------------------------------------------------------------ */
+
+/** One illustrative day of a hotel or plant, kW per hour, with a sharp afternoon peak. */
+const dayDemand = [300, 290, 280, 280, 300, 350, 420, 480, 520, 540, 560, 600, 700, 820, 780, 640, 560, 520, 560, 600, 520, 440, 360, 320]
+const PEAK = Math.max(...dayDemand)
+const NIGHT_HOURS = 6
+const ROUND_TRIP = 0.9
+
+const bessOptions: { id: string; label: string; cap: number }[] = [
+  { id: 'none', label: 'Sin BESS', cap: PEAK },
+  { id: 'small', label: 'BESS chico', cap: 700 },
+  { id: 'large', label: 'BESS grande', cap: 620 },
+]
+
+export function PeakShavingScene() {
+  const [optionId, setOptionId] = useState('small')
+  const option = bessOptions.find((item) => item.id === optionId)!
+  const withBess = option.id !== 'none'
+  const discharged = dayDemand.reduce((sum, value) => sum + Math.max(0, value - option.cap), 0)
+  const rechargePerHour = withBess ? discharged / ROUND_TRIP / NIGHT_HOURS : 0
+  const cut = Math.round(((PEAK - option.cap) / PEAK) * 100)
+
+  const x0 = 40
+  const step = 24.5
+  const y = (kw: number) => 268 - kw * 0.2667
+  const capY = y(option.cap)
+
+  return (
+    <SceneLayout
+      building={
+        <div className="overflow-hidden rounded-[2px] border-2 border-brand-soft/40 bg-navy">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">Tu demanda en un día · kW · ejemplo</p>
+            <span className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-mist">
+              <span className="flex items-center gap-1.5">
+                <span className="block h-2.5 w-2.5 bg-brand-soft/35" /> De la red
+              </span>
+              {withBess && (
+                <>
+                  <span className="flex items-center gap-1.5">
+                    <span className="block h-2.5 w-2.5 bg-brand-soft" /> Lo da la batería
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="block h-2.5 w-2.5 bg-signal" /> Recarga de noche
+                  </span>
+                </>
+              )}
+            </span>
+          </div>
+          <svg viewBox="0 0 640 300" className="block h-auto w-full" role="img" aria-label="Demanda de un día con y sin BESS: la batería recorta el pico de la tarde y se recarga de noche.">
+            {[28, 88, 148, 208, 268].map((lineY) => (
+              <line key={lineY} x1={x0} x2={628} y1={lineY} y2={lineY} className="stroke-white/[0.07]" strokeWidth={1} />
+            ))}
+            {dayDemand.map((value, hour) => {
+              const x = x0 + hour * step + 3.5
+              const grid = Math.min(value, option.cap)
+              const isPeak = !withBess && value === PEAK
+              const recharge = hour < NIGHT_HOURS ? rechargePerHour : 0
+              return (
+                <g key={hour}>
+                  <rect x={x} y={y(grid)} width={17.5} height={268 - y(grid)} className={isPeak ? 'fill-fault' : 'fill-brand-soft/35'} />
+                  {value > option.cap && <rect x={x} y={y(value)} width={17.5} height={y(option.cap) - y(value)} className="fill-brand-soft" />}
+                  {recharge > 0 && <rect x={x} y={y(value + recharge)} width={17.5} height={y(value) - y(value + recharge)} className="fill-signal" />}
+                </g>
+              )
+            })}
+            <path d={`M${x0} ${capY} H628`} strokeDasharray="6 4" strokeWidth={2} className={withBess ? 'stroke-white' : 'stroke-fault'} />
+            <text x={x0 + 4} y={capY - 8} fontSize={12} letterSpacing={0.6} className={`font-mono font-semibold uppercase ${withBess ? 'fill-white' : 'fill-fault'}`}>
+              {withBess ? `Lo que ve la CFE · ${option.cap} kW` : `Pico que te cobran · ${PEAK} kW`}
+            </text>
+            {[
+              [0, '12 am'],
+              [6, '6 am'],
+              [12, '12 pm'],
+              [18, '6 pm'],
+            ].map(([hour, text]) => (
+              <text key={text} x={x0 + Number(hour) * step + 3.5} y={290} fontSize={11} className="fill-mist font-mono uppercase">
+                {text}
+              </text>
+            ))}
+          </svg>
+        </div>
+      }
+      choose={
+        <Panel title="¿Con qué batería?">
+          <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+            {bessOptions.map((item) => (
+              <Choice key={item.id} active={optionId === item.id} onClick={() => setOptionId(item.id)}>
+                {item.label}
+              </Choice>
+            ))}
+          </div>
+        </Panel>
+      }
+      result={
+        <>
+          {withBess ? (
+            <Result
+              value={`−${cut} % de pico`}
+              detail={`La CFE registra ${option.cap} kW en vez de ${PEAK} kW. La batería entrega ${discharged.toLocaleString('es-MX')} kWh en la tarde y se recarga de noche.`}
+            />
+          ) : (
+            <Result value={`${PEAK} kW`} tone="fault" detail="Tu momento más alto. Con ese pico se calcula tu cargo por demanda del mes." />
+          )}
+          <Actions primary={{ label: 'Analizar mi recibo', href: '#diagnostico' }} whatsapp="Hola, vi el ejemplo de peak shaving en fireflyvolts.com y quiero que revisen mi recibo." />
+        </>
+      }
+    />
+  )
+}

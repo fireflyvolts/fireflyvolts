@@ -59,7 +59,7 @@ export type Sector = {
 const upsQuiz = { label: 'Hacer el cuestionario de UPS', href: '/ups#cuestionario' }
 const regulatorCalc = { label: 'Calcular mi regulador', href: '/reguladores#calculadora' }
 const stationCalc = { label: '¿Cuántas horas me aguanta?', href: '/estaciones-de-energia#calculadora' }
-const bessCalc = { label: 'Calcular mi ahorro', href: '/bess' }
+const bessCalc = { label: 'Analizar mi recibo', href: '/bess#diagnostico' }
 
 export const sectors: Sector[] = [
   {

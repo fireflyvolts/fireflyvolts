@@ -74,7 +74,7 @@ export const products: Product[] = [
     description:
       'Baterías que se cargan cuando tu demanda es baja y descargan en tu momento más caro. Menos cargo por demanda y respaldo para tu operación.',
     audience: ['Industria', 'Hoteles', 'Hospitales'],
-    tool: 'Calculadora de recibo CFE',
+    tool: 'Analiza tu recibo de CFE',
     href: '/bess',
     ticket: 'Proyecto',
     main: true,

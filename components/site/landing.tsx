@@ -64,7 +64,7 @@ export function LandingHero({
             {title} <span className="text-brand-soft">{highlight}</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-haze md:text-lg md:leading-8">{lead}</p>
-          <div className="mt-8 grid gap-3 text-sm font-semibold text-white/85">
+          <div className="mt-8 hidden gap-3 text-sm font-semibold text-white/85 sm:grid">
             {bullets.map((item) => (
               <span key={item} className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-brand-soft" /> {item}
