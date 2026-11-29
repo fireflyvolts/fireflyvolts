@@ -75,8 +75,10 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-legacy: var(--font-geist), system-ui, sans-serif;
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -115,6 +117,51 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+
+/* Firefly industrial palette (same as the flyers): navy ground, Firefly blue, steel greys. */
+@theme {
+  --color-ink: #101822;
+  --color-navy: #0a1628;
+  --color-navy-2: #12203a;
+  --color-navy-3: #172a49;
+  --color-brand: #0a8ee0;
+  --color-brand-ink: #0a6ba8;
+  --color-brand-soft: #5cb8f0;
+  --color-brand-50: #eff5fc;
+  --color-brand-100: #dceaf8;
+  --color-brand-200: #b9d6f2;
+  --color-brand-300: #8cc1ec;
+  --color-steel: #4a5563;
+  --color-mist: #a9bcd0;
+  --color-haze: #c9d6e3;
+  --color-line: #d5dce5;
+  --color-cloud: #f4f7fb;
+  --color-signal: #f5a524;
+}
+
+/* Technical grid backgrounds used on dark bands and light panels. */
+@utility grid-dark {
+  background-color: #0a1628;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility grid-light {
+  background-image: linear-gradient(rgba(10, 22, 40, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 22, 40, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Condensed headline width, the industrial look of the flyers. */
+@utility font-condensed {
+  font-stretch: 78%;
+}
+
+@utility font-semicondensed {
+  font-stretch: 88%;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -126,6 +173,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {

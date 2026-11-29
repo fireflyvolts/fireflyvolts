@@ -29,7 +29,7 @@ const sectors = [
 
 export default function CalidadPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-white text-navy">
       <SiteHeader />
       <main>
         <LandingHero
@@ -67,10 +67,10 @@ export default function CalidadPage() {
 
         <Section>
           <SectionHeading eyebrow="Para quién" title="Si tu operación no puede fallar." />
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-slate-700">
-            <span className="flex items-center gap-3"><ClipboardCheck className="h-5 w-5 text-sky-500" /> Antes de comprar UPS, reguladores o BESS</span>
-            <span className="flex items-center gap-3"><FileBarChart className="h-5 w-5 text-sky-500" /> Cuando se repiten fallas sin explicación</span>
-            <span className="flex items-center gap-3"><Gauge className="h-5 w-5 text-sky-500" /> Si CFE te penaliza por factor de potencia</span>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-ink">
+            <span className="flex items-center gap-3"><ClipboardCheck className="h-5 w-5 text-brand" /> Antes de comprar UPS, reguladores o BESS</span>
+            <span className="flex items-center gap-3"><FileBarChart className="h-5 w-5 text-brand" /> Cuando se repiten fallas sin explicación</span>
+            <span className="flex items-center gap-3"><Gauge className="h-5 w-5 text-brand" /> Si CFE te penaliza por factor de potencia</span>
           </div>
           <FeatureGrid items={sectors} />
 

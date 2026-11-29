@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowRight, Minus, Plus } from 'lucide-react'
-import { ResultPanel } from '@/components/site/landing'
+import { ResultPanel, WhatsAppResultLink } from '@/components/site/landing'
 import { selectProduct } from '@/components/home/select-product'
 import { StoreSuggestion } from '@/components/store/store-ui'
 import { itemBySlug } from '@/lib/catalog'
@@ -90,17 +90,17 @@ export function PowerStationCalculator() {
     <div className="grid gap-5">
       <div className="grid gap-2">
         {devices.map((device) => (
-          <div key={device.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-2.5">
+          <div key={device.id} className="flex items-center justify-between gap-3 rounded-[2px] border border-line px-4 py-2.5">
             <div>
-              <p className="text-sm font-bold text-slate-800">{device.label}</p>
-              <p className="text-xs text-slate-400">~{device.watts} W c/u</p>
+              <p className="text-sm font-bold text-navy">{device.label}</p>
+              <p className="text-xs text-steel">~{device.watts} W c/u</p>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" aria-label={`Quitar ${device.label}`} onClick={() => change(device.id, -1)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-sky-300 hover:text-sky-600">
+              <button type="button" aria-label={`Quitar ${device.label}`} onClick={() => change(device.id, -1)} className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-line text-steel hover:border-brand-300 hover:text-brand-ink">
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="w-6 text-center font-mono font-black">{counts[device.id]}</span>
-              <button type="button" aria-label={`Agregar ${device.label}`} onClick={() => change(device.id, 1)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-sky-300 hover:text-sky-600">
+              <span className="font-display w-6 text-center font-mono font-extrabold">{counts[device.id]}</span>
+              <button type="button" aria-label={`Agregar ${device.label}`} onClick={() => change(device.id, 1)} className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-line text-steel hover:border-brand-300 hover:text-brand-ink">
                 <Plus className="h-4 w-4" />
               </button>
             </div>
@@ -109,7 +109,7 @@ export function PowerStationCalculator() {
       </div>
 
       <div className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">¿Cuántas horas quieres aguantar?</span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-steel">¿Cuántas horas quieres aguantar?</span>
         <div className="grid grid-cols-4 gap-2">
           {hourOptions.map((value) => (
             <button
@@ -117,7 +117,7 @@ export function PowerStationCalculator() {
               type="button"
               aria-pressed={hours === value}
               onClick={() => setHours(value)}
-              className={`h-11 rounded-xl border text-sm font-black transition ${hours === value ? 'border-sky-500 bg-sky-50 text-sky-700 ring-4 ring-sky-100' : 'border-slate-200 text-slate-600 hover:border-sky-200'}`}
+              className={`h-11 rounded-[2px] border text-sm font-bold transition ${hours === value ? 'border-brand bg-brand-50 text-brand-ink ring-2 ring-brand-100' : 'border-line text-steel hover:border-brand-200'}`}
             >
               {value} h
             </button>
@@ -127,12 +127,12 @@ export function PowerStationCalculator() {
 
       <ResultPanel
         label={`Consumo promedio · ${averageWatts.toLocaleString('es-MX')} W`}
-        value={result ? result.station.model.replace('PA ', '') : 'Necesitas un proyecto'}
+        value={result ? `EcoPower ${result.station.wh.toLocaleString('es-MX')} Wh` : 'Necesitas un proyecto'}
         detail={
           result ? (
             <>
-              <span className="font-bold text-lime-300">
-                {result.station.wh.toLocaleString('es-MX')} Wh · {result.station.watts.toLocaleString('es-MX')} W
+              <span className="font-bold text-brand-soft">
+                {result.station.watts.toLocaleString('es-MX')} W continuos · modelo {result.station.model.replace('PA ', '')}
                 {result.expansions > 0 && ` + ${result.expansions} batería${result.expansions > 1 ? 's' : ''} de expansión`}
               </span>
               <br />
@@ -148,13 +148,14 @@ export function PowerStationCalculator() {
           type="button"
           disabled={averageWatts === 0}
           onClick={() => selectProduct(result ? 'estaciones' : 'ups', summary)}
-          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-sky-500 font-black text-white transition hover:bg-sky-400 disabled:opacity-50"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-[2px] bg-white font-display font-bold text-navy transition hover:bg-brand-100 disabled:opacity-50"
         >
           {result ? 'Prefiero que me asesoren' : 'Quiero que lo revisen'}
           <ArrowRight className="ml-2 h-4 w-4" />
         </button>
+        <WhatsAppResultLink text={`Hola, usé la calculadora de EcoPower en fireflyvolts.com: ${summary}`} />
       </ResultPanel>
-      <p className="text-center text-xs text-slate-400">Estimación con consumos típicos y 85 % de energía útil. La duración real depende de tus equipos.</p>
+      <p className="text-center text-xs text-steel">Estimación con consumos típicos y 85 % de energía útil. La duración real depende de tus equipos.</p>
     </div>
   )
 }

@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function BessLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <div className="font-legacy">{children}</div>
 }

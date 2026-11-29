@@ -1,8 +1,8 @@
 'use client'
 
 import { FormEvent, useMemo, useState } from 'react'
-import { DatasheetDownload } from '@/components/site/datasheet-download'
-import { PhotoGallery, ProofBar } from '@/components/site/placeholders'
+import { DatasheetDownload } from '@/components/legacy/datasheet-download'
+import { PhotoGallery, ProofBar } from '@/components/legacy/placeholders'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { Button } from '@/components/ui/button'

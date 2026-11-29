@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { catalog } from '@/lib/catalog'
+import { sectors } from '@/lib/sectors'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.fireflyvolts.com'
@@ -14,11 +15,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
+  const sectorPages: MetadataRoute.Sitemap = sectors.map((sector) => ({
+    url: `${baseUrl}${sector.href}`,
+    lastModified: new Date('2026-11-29'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }))
+
   return [
     ...store,
+    ...sectorPages,
     {
       url: `${baseUrl}/`,
-      lastModified: new Date('2026-07-16'),
+      lastModified: new Date('2026-11-29'),
       changeFrequency: 'monthly',
       priority: 1,
     },

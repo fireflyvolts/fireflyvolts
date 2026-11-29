@@ -5,7 +5,11 @@ import { DatasheetDownload } from '@/components/site/datasheet-download'
 import { PhotoGallery, ProofBar } from '@/components/site/placeholders'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
-import { CalculatorCard, FeatureGrid, LandingHero, QuoteSection, Section, SectionHeading, Steps } from '@/components/site/landing'
+import { CalculatorCard, FeatureGrid, LandingHero, QuoteSection, Section, SectionHeading, SituationGrid, SpecStrip, Steps } from '@/components/site/landing'
+import { sectors } from '@/lib/sectors'
+
+/** Every situation across the sectors that a regulator solves. */
+const regulatorSituations = sectors.flatMap((sector) => sector.situations.filter((situation) => situation.product === 'reguladores')).slice(0, 4)
 
 export const metadata: Metadata = {
   title: 'Reguladores de voltaje y supresores de picos en Mérida | Firefly Volts',
@@ -35,22 +39,41 @@ const protection = [
 
 export default function ReguladoresPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-white text-navy">
       <SiteHeader />
       <main>
         <LandingHero
           icon={Gauge}
           eyebrow="Protección · Reguladores y supresores"
-          title="Tus aires y equipos,"
-          highlight="a salvo de las variaciones."
-          lead="En Mérida los minisplits trabajan casi todo el año y la red no siempre aguanta. Un regulador con supresor evita que cada bajón o pico se convierta en una reparación."
+          title="Que no se te queme el"
+          highlight="aire."
+          lead="En Mérida los minisplits trabajan casi todo el año y la red no siempre aguanta. Dinos cuántos aires tienes y de qué tamaño, y te decimos qué regulador necesitas. Lo instalamos nosotros."
           bullets={['Dimensionado según tus aires y equipos', 'Residencial, comercial e industrial', 'Instalación y póliza de mantenimiento']}
           aside={
-            <CalculatorCard eyebrow="Selector" title="¿Qué regulador necesito?">
+            <CalculatorCard eyebrow="Calculadora · por número de aires" title="¿Qué regulador necesito?">
               <RegulatorCalculator />
             </CalculatorCard>
           }
         />
+
+
+        <section className="border-b border-line bg-white py-10">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <SpecStrip
+              items={[
+                { label: 'Desde', value: '$4,499', detail: 'Regulador para aires, instalado en Mérida' },
+                { label: 'Desde', value: '$2,499', detail: 'Regulador para refri y tele' },
+                { value: '1–25 kVA', detail: 'De un aire a toda la casa o el local' },
+                { value: '2 años', detail: 'Garantía Power-All' },
+              ]}
+            />
+          </div>
+        </section>
+
+        <Section>
+          <SectionHeading eyebrow="Situaciones" title="¿Te ha pasado algo de esto?" text="Lo que más vemos en casas y negocios de Mérida, por qué pasa y cómo se resuelve." />
+          <SituationGrid items={regulatorSituations} />
+        </Section>
 
         <ProofBar testimonial={{ quote: 'Antes cambiábamos una tarjeta de minisplit cada verano. Con el regulador llevamos dos temporadas sin una sola falla.', author: 'Nombre del cliente · Residencia en Mérida' }} />
 
@@ -68,12 +91,12 @@ export default function ReguladoresPage() {
           <SectionHeading eyebrow="Líneas" title="Del departamento a la planta." tone="dark" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {lines.map((line) => (
-              <div key={line.title} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-7">
+              <div key={line.title} className="rounded-[3px] border border-white/10 bg-white/[0.04] p-7">
                 <div className="flex items-center justify-between">
-                  <line.icon className="h-9 w-9 text-sky-400" />
-                  <span className="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-slate-950">{line.tag}</span>
+                  <line.icon className="h-9 w-9 text-brand-soft" />
+                  <span className="font-display rounded-full bg-brand-soft px-3 py-1 text-xs font-extrabold text-navy">{line.tag}</span>
                 </div>
-                <h3 className="mt-7 text-2xl font-black">{line.title}</h3>
+                <h3 className="font-display mt-7 text-2xl font-extrabold">{line.title}</h3>
                 <p className="mt-3 leading-7 text-white/65">{line.text}</p>
               </div>
             ))}

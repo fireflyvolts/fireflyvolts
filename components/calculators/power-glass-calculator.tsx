@@ -48,21 +48,21 @@ export function PowerGlassCalculator() {
     <div className="grid gap-6">
       <label className="grid gap-3">
         <span className="flex items-baseline justify-between gap-4">
-          <span className="text-sm font-bold text-slate-700">Metros cuadrados de vidrio</span>
-          <span className="font-mono text-lg font-black">{m2} m²</span>
+          <span className="text-sm font-bold text-ink">Metros cuadrados de vidrio</span>
+          <span className="font-display font-mono text-lg font-extrabold">{m2} m²</span>
         </span>
-        <input type="range" min={10} max={600} step={10} value={m2} onChange={(e) => setM2(Number(e.target.value))} className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-sky-500" />
+        <input type="range" min={10} max={600} step={10} value={m2} onChange={(e) => setM2(Number(e.target.value))} className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-brand" />
       </label>
       <label className="grid gap-3">
         <span className="flex items-baseline justify-between gap-4">
-          <span className="text-sm font-bold text-slate-700">Recibo de luz mensual</span>
-          <span className="font-mono text-lg font-black">{currency.format(bill)}</span>
+          <span className="text-sm font-bold text-ink">Recibo de luz mensual</span>
+          <span className="font-display font-mono text-lg font-extrabold">{currency.format(bill)}</span>
         </span>
-        <input type="range" min={3000} max={300000} step={1000} value={bill} onChange={(e) => setBill(Number(e.target.value))} className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-sky-500" />
+        <input type="range" min={3000} max={300000} step={1000} value={bill} onChange={(e) => setBill(Number(e.target.value))} className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-brand" />
       </label>
 
       <div className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">¿Cuánto sol reciben tus ventanas?</span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-steel">¿Cuánto sol reciben tus ventanas?</span>
         <div className="grid grid-cols-3 gap-2">
           {exposures.map((item) => (
             <button
@@ -70,10 +70,10 @@ export function PowerGlassCalculator() {
               type="button"
               aria-pressed={exposure === item.id}
               onClick={() => setExposure(item.id)}
-              className={`rounded-xl border px-2 py-2 text-center transition ${exposure === item.id ? 'border-sky-500 bg-sky-50 ring-4 ring-sky-100' : 'border-slate-200 hover:border-sky-200'}`}
+              className={`rounded-[2px] border px-2 py-2 text-center transition ${exposure === item.id ? 'border-brand bg-brand-50 ring-2 ring-brand-100' : 'border-line hover:border-brand-200'}`}
             >
-              <span className="block text-sm font-black text-slate-900">{item.label}</span>
-              <span className="block text-[11px] leading-4 text-slate-400">{item.hint}</span>
+              <span className="font-display block text-sm font-extrabold text-navy">{item.label}</span>
+              <span className="block text-[11px] leading-4 text-steel">{item.hint}</span>
             </button>
           ))}
         </div>
@@ -84,7 +84,7 @@ export function PowerGlassCalculator() {
         value={`${currency.format(savingsLow)} – ${currency.format(savingsHigh)}`}
         detail={
           <>
-            <span className="font-bold text-lime-300">
+            <span className="font-bold text-brand-soft">
               Inversión aprox. {currency.format(investment)} · recuperas en {months(paybackLow)}–{months(paybackHigh)} meses
             </span>
             <br />
@@ -95,13 +95,13 @@ export function PowerGlassCalculator() {
         <button
           type="button"
           onClick={() => selectProduct('power-glass', summary)}
-          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-sky-500 font-black text-white transition hover:bg-sky-400"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-[2px] bg-white font-display font-bold text-navy transition hover:bg-brand-100"
         >
           Agendar visita gratis
           <ArrowRight className="ml-2 h-4 w-4" />
         </button>
       </ResultPanel>
-      <p className="text-center text-xs text-slate-400">Estimación con precio de referencia de {currency.format(PRICE_PER_M2)}/m². Medimos en sitio y cotizamos en 24 h.</p>
+      <p className="text-center text-xs text-steel">Estimación con precio de referencia de {currency.format(PRICE_PER_M2)}/m². Medimos en sitio y cotizamos en 24 h.</p>
     </div>
   )
 }

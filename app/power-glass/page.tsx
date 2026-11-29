@@ -38,7 +38,7 @@ const benefits = [
 
 export default function PowerGlassPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-white text-navy">
       <SiteHeader />
       <main>
         <LandingHero
@@ -64,9 +64,9 @@ export default function PowerGlassPage() {
 
         <Section>
           <SectionHeading eyebrow="Comparativa" title="Bloquea el calor, no la luz." text="Porcentaje de bloqueo de calor (IR) y rayos UV, y luz visible que deja pasar." />
-          <div className="mt-12 overflow-x-auto rounded-[1.5rem] border border-slate-200">
+          <div className="mt-12 overflow-x-auto rounded-[3px] border border-line">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-slate-50 font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
+              <thead className="bg-cloud font-mono text-xs uppercase tracking-[0.14em] text-steel">
                 <tr>
                   <th className="px-6 py-4">Solución</th>
                   <th className="px-6 py-4">Bloquea calor (IR)</th>
@@ -76,7 +76,7 @@ export default function PowerGlassPage() {
               </thead>
               <tbody>
                 {comparison.map((row) => (
-                  <tr key={row.name} className={`border-t border-slate-200 ${row.highlight ? 'bg-sky-50 font-black text-slate-950' : 'text-slate-600'}`}>
+                  <tr key={row.name} className={`border-t border-line ${row.highlight ? 'bg-brand-50 font-bold text-navy' : 'text-steel'}`}>
                     <td className="px-6 py-4">{row.name}</td>
                     <td className="px-6 py-4">{row.ir}</td>
                     <td className="px-6 py-4">{row.uv}</td>
@@ -100,9 +100,9 @@ export default function PowerGlassPage() {
                 ['Inversión', '$36,000', '80 m² × $450'],
                 ['Recuperación', '4–5 meses', 'después, puro ahorro'],
               ].map(([label, value, note]) => (
-                <div key={label} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6">
+                <div key={label} className="rounded-[3px] border border-white/10 bg-white/[0.04] p-6">
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-white/50">{label}</p>
-                  <p className="mt-3 text-2xl font-black text-lime-300">{value}</p>
+                  <p className="font-display mt-3 text-2xl font-extrabold text-brand-soft">{value}</p>
                   <p className="mt-1 text-sm text-white/60">{note}</p>
                 </div>
               ))}
@@ -123,15 +123,15 @@ export default function PowerGlassPage() {
               text="Pintura térmica para techos que refleja 88.4 % del calor infrarrojo e impermeabiliza. Ventanas más techo: el combo para todo el edificio."
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[1.5rem] border border-slate-200 bg-white p-7">
-                <Building2 className="h-9 w-9 text-sky-500" />
-                <h3 className="mt-6 text-xl font-black">Power Glass</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Ventanas y fachadas. Oficinas, restaurantes y hoteles.</p>
+              <div className="rounded-[3px] border border-line bg-white p-7">
+                <Building2 className="h-9 w-9 text-brand" />
+                <h3 className="font-display mt-6 text-xl font-extrabold">Power Glass</h3>
+                <p className="mt-2 text-sm leading-6 text-steel">Ventanas y fachadas. Oficinas, restaurantes y hoteles.</p>
               </div>
-              <div className="rounded-[1.5rem] border border-slate-200 bg-white p-7">
-                <Paintbrush className="h-9 w-9 text-sky-500" />
-                <h3 className="mt-6 text-xl font-black">Power Coat</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Techos y láminas. Naves, almacenes y silos.</p>
+              <div className="rounded-[3px] border border-line bg-white p-7">
+                <Paintbrush className="h-9 w-9 text-brand" />
+                <h3 className="font-display mt-6 text-xl font-extrabold">Power Coat</h3>
+                <p className="mt-2 text-sm leading-6 text-steel">Techos y láminas. Naves, almacenes y silos.</p>
               </div>
             </div>
           </div>
