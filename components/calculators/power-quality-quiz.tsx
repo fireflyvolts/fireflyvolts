@@ -20,7 +20,7 @@ type Answer = 'si' | 'no' | 'nose'
 const levels = [
   { min: 7, label: 'Riesgo alto', tone: 'text-red-300', text: 'Tu instalación muestra varias señales de falla. Un estudio te dice exactamente dónde está el problema antes de que dañe más equipo.' },
   { min: 3, label: 'Riesgo medio', tone: 'text-amber-300', text: 'Hay señales que vale la pena medir. Con el estudio sabrás si basta un regulador o si hace falta corregir la instalación.' },
-  { min: 0, label: 'Riesgo bajo', tone: 'text-lime-300', text: 'No vemos señales graves. Un estudio sigue siendo útil antes de crecer o invertir en equipo nuevo.' },
+  { min: 0, label: 'Riesgo bajo', tone: 'text-brand-soft', text: 'No vemos señales graves. Un estudio sigue siendo útil antes de crecer o invertir en equipo nuevo.' },
 ]
 
 export function PowerQualityQuiz() {
@@ -38,9 +38,9 @@ export function PowerQualityQuiz() {
     <div className="grid gap-4">
       <ol className="grid gap-3">
         {questions.map((q, index) => (
-          <li key={q.id} className="rounded-xl border border-slate-200 p-4">
-            <p className="text-sm font-bold text-slate-800">
-              <span className="mr-2 font-mono text-sky-500">0{index + 1}</span>
+          <li key={q.id} className="rounded-[2px] border border-line p-4">
+            <p className="text-sm font-bold text-navy">
+              <span className="mr-2 font-mono text-brand">0{index + 1}</span>
               {q.text}
             </p>
             <div className="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label={q.text}>
@@ -51,7 +51,7 @@ export function PowerQualityQuiz() {
                   role="radio"
                   aria-checked={answers[q.id] === value}
                   onClick={() => setAnswers((current) => ({ ...current, [q.id]: value }))}
-                  className={`h-9 rounded-lg border text-xs font-black transition ${answers[q.id] === value ? 'border-sky-500 bg-sky-50 text-sky-700' : 'border-slate-200 text-slate-500 hover:border-sky-200'}`}
+                  className={`h-9 rounded-[2px] border text-xs font-bold transition ${answers[q.id] === value ? 'border-brand bg-brand-50 text-brand-ink' : 'border-line text-steel hover:border-brand-200'}`}
                 >
                   {value === 'si' ? 'Sí' : value === 'no' ? 'No' : 'No sé'}
                 </button>
@@ -80,7 +80,7 @@ export function PowerQualityQuiz() {
           type="button"
           disabled={!complete}
           onClick={() => selectProduct('calidad', summary)}
-          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-sky-500 font-black text-white transition hover:bg-sky-400 disabled:opacity-50"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-[2px] bg-white font-display font-bold text-navy transition hover:bg-brand-100 disabled:opacity-50"
         >
           Agendar mi estudio
           <ArrowRight className="ml-2 h-4 w-4" />

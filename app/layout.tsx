@@ -1,19 +1,23 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { MetaPixel } from '@/components/meta-pixel'
 import { CartProvider } from '@/components/store/cart'
 import './globals.css'
 
-const geist = Geist({ subsets: ["latin"], variable: '--font-sans' });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: '--font-mono' });
+/** Industrial type system: condensed Archivo for headlines, IBM Plex for text and technical labels. */
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex-sans' })
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-plex-mono' })
+/** Kept only for the BESS ads landing, which keeps its original look. */
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.fireflyvolts.com'),
-  title: 'Firefly Volts | Peak shaving y BESS para empresas',
-  description: 'Reduce picos de demanda CFE con un sistema BESS dimensionado para tu operación. Diagnóstico energético sin costo en Mérida y Yucatán.',
+  title: 'Firefly Volts | Respaldo y protección eléctrica en Mérida',
+  description:
+    'UPS, reguladores, estaciones de energía EcoPower y baterías BESS de Power-All, instalados en Mérida. Calcula qué necesitas y recibe tu cotización.',
   alternates: {
     canonical: '/',
   },
@@ -21,8 +25,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_MX',
     siteName: 'Firefly Volts',
-    title: 'Peak shaving y BESS para empresas | Firefly Volts',
-    description: 'Reduce picos de demanda CFE con un sistema BESS dimensionado para tu operación.',
+    title: 'Respaldo y protección eléctrica en Mérida | Firefly Volts',
+    description: 'UPS, reguladores, estaciones de energía y baterías BESS de Power-All, instalados en Mérida.',
     url: '/',
     images: [
       {
@@ -35,8 +39,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Peak shaving y BESS para empresas | Firefly Volts',
-    description: 'Reduce picos de demanda CFE con un sistema BESS dimensionado para tu operación.',
+    title: 'Respaldo y protección eléctrica en Mérida | Firefly Volts',
+    description: 'UPS, reguladores, estaciones de energía y baterías BESS de Power-All, instalados en Mérida.',
     images: ['/firefly-volts-og.png'],
   },
   generator: 'v0.app',
@@ -64,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="es" className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <head>
         <Script
           async

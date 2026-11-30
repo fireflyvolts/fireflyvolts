@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowRight, Minus, Plus } from 'lucide-react'
-import { ResultPanel } from '@/components/site/landing'
+import { ResultPanel, WhatsAppResultLink } from '@/components/site/landing'
 import { selectProduct } from '@/components/home/select-product'
 import { StoreSuggestion } from '@/components/store/store-ui'
 import { itemBySlug } from '@/lib/catalog'
@@ -14,14 +14,17 @@ function regulatorItem(result: { kva: number | null; series: string }) {
   return undefined
 }
 
-/** Approximate apparent power per load, kVA. Minisplit values cover conventional and inverter units. */
+/**
+ * Approximate apparent power per load, kVA. Minisplit values follow the sales team's table
+ * (12,000 BTU ≈ 1,500 W · 18,000 BTU ≈ 2,000 W · 24,000 BTU ≈ 2,500 W).
+ */
 const loads = [
-  { id: 'ac1', label: 'Minisplit 1 tonelada', kva: 1.3 },
-  { id: 'ac15', label: 'Minisplit 1.5 toneladas', kva: 1.9 },
-  { id: 'ac2', label: 'Minisplit 2 toneladas', kva: 2.6 },
-  { id: 'fridge', label: 'Refrigerador o congelador', kva: 0.6 },
-  { id: 'pump', label: 'Bomba de agua o hidroneumático', kva: 1.0 },
-  { id: 'other', label: 'Electrónica (TV, cómputo, cocina)', kva: 0.5 },
+  { id: 'ac1', label: 'Minisplit de 12,000 BTU', hint: '1 tonelada · recámara', kva: 1.5 },
+  { id: 'ac15', label: 'Minisplit de 18,000 BTU', hint: '1.5 toneladas · sala o local chico', kva: 2.0 },
+  { id: 'ac2', label: 'Minisplit de 24,000 BTU', hint: '2 toneladas · sala grande o local', kva: 2.5 },
+  { id: 'fridge', label: 'Refrigerador o congelador', hint: 'De casa o vitrina de negocio', kva: 0.6 },
+  { id: 'pump', label: 'Bomba de agua o hidroneumático', hint: 'La que sube el agua al tinaco', kva: 1.0 },
+  { id: 'other', label: 'Electrónica', hint: 'Tele, compu, microondas', kva: 0.5 },
 ] as const
 
 type LoadId = (typeof loads)[number]['id']
@@ -42,7 +45,12 @@ function pick(required: number, supply: Supply) {
   }
   if (supply === '220') {
     const size = [3, 5, 10, 15].find((value) => value >= required)
-    if (size) return { kva: size, series: 'Servo 220 V · Serie SMS PHV', why: 'Regulación de ±2 %, bypass y protección por alto y bajo voltaje. Ideal para casas con varios aires.' }
+    if (size)
+      return {
+        kva: size,
+        series: 'Regulador 220 V · Serie EEH PHV o SMS PHV (reforzado)',
+        why: 'Corrige el voltaje antes de que llegue al compresor y lo protege por alto y bajo voltaje. Instalación incluida en Mérida.',
+      }
     if (required <= 25) return { kva: 25, series: 'Electrónico 220 V · Serie EEH', why: 'Corrección electrónica rápida para cargas grandes en 2 fases.' }
     return { kva: null, series: 'Regulador industrial', why: 'Tu carga pasa de 25 kVA. Te proponemos un regulador trifásico después de medir tu instalación.' }
   }
@@ -75,14 +83,17 @@ export function RegulatorCalculator() {
     <div className="grid gap-5">
       <div className="grid gap-2">
         {loads.map((load) => (
-          <div key={load.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-2.5">
-            <p className="text-sm font-bold text-slate-800">{load.label}</p>
+          <div key={load.id} className="flex items-center justify-between gap-3 rounded-[2px] border border-line px-4 py-2.5">
+            <div>
+              <p className="text-sm font-bold text-navy">{load.label}</p>
+              <p className="text-xs leading-5 text-steel">{load.hint}</p>
+            </div>
             <div className="flex items-center gap-2">
-              <button type="button" aria-label={`Quitar ${load.label}`} onClick={() => change(load.id, -1)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-sky-300 hover:text-sky-600">
+              <button type="button" aria-label={`Quitar ${load.label}`} onClick={() => change(load.id, -1)} className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-line text-steel hover:border-brand-300 hover:text-brand-ink">
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="w-6 text-center font-mono font-black">{counts[load.id]}</span>
-              <button type="button" aria-label={`Agregar ${load.label}`} onClick={() => change(load.id, 1)} className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-sky-300 hover:text-sky-600">
+              <span className="font-display w-6 text-center font-mono font-extrabold">{counts[load.id]}</span>
+              <button type="button" aria-label={`Agregar ${load.label}`} onClick={() => change(load.id, 1)} className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-line text-steel hover:border-brand-300 hover:text-brand-ink">
                 <Plus className="h-4 w-4" />
               </button>
             </div>
@@ -91,7 +102,7 @@ export function RegulatorCalculator() {
       </div>
 
       <div className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Tu instalación</span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-steel">Tu instalación</span>
         <div className="grid grid-cols-3 gap-2">
           {supplies.map((item) => (
             <button
@@ -99,10 +110,10 @@ export function RegulatorCalculator() {
               type="button"
               aria-pressed={supply === item.id}
               onClick={() => setSupply(item.id)}
-              className={`rounded-xl border px-2 py-2 text-center transition ${supply === item.id ? 'border-sky-500 bg-sky-50 ring-4 ring-sky-100' : 'border-slate-200 hover:border-sky-200'}`}
+              className={`rounded-[2px] border px-2 py-2 text-center transition ${supply === item.id ? 'border-brand bg-brand-50 ring-2 ring-brand-100' : 'border-line hover:border-brand-200'}`}
             >
-              <span className="block text-sm font-black text-slate-900">{item.label}</span>
-              <span className="block text-[11px] text-slate-400">{item.hint}</span>
+              <span className="font-display block text-sm font-extrabold text-navy">{item.label}</span>
+              <span className="block text-[11px] text-steel">{item.hint}</span>
             </button>
           ))}
         </div>
@@ -113,7 +124,7 @@ export function RegulatorCalculator() {
         value={result.kva ? `Regulador de ${result.kva} kVA` : result.series}
         detail={
           <>
-            {result.kva && <span className="font-bold text-lime-300">{result.series} + supresor de picos</span>}
+            {result.kva && <span className="font-bold text-brand-soft">{result.series} + supresor de picos</span>}
             {result.kva && <br />}
             {result.why}
           </>
@@ -124,13 +135,14 @@ export function RegulatorCalculator() {
           type="button"
           disabled={connected === 0}
           onClick={() => selectProduct('reguladores', summary)}
-          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-sky-500 font-black text-white transition hover:bg-sky-400 disabled:opacity-50"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-[2px] bg-white font-display font-bold text-navy transition hover:bg-brand-100 disabled:opacity-50"
         >
           Cotizar mi regulador
           <ArrowRight className="ml-2 h-4 w-4" />
         </button>
+        <WhatsAppResultLink text={`Hola, calculé mi regulador en fireflyvolts.com: ${summary}`} />
       </ResultPanel>
-      <p className="text-center text-xs text-slate-400">Incluye 25 % de margen para arranques. Confirmamos con una visita.</p>
+      <p className="text-center text-xs text-steel">Incluye 25 % de margen para arranques. Confirmamos con una visita.</p>
     </div>
   )
 }

@@ -24,21 +24,21 @@ const comparison = [
 ]
 
 const problems = [
-  { icon: ThermometerSun, title: 'Calor que entra por el vidrio', text: 'El sol de Yucatán convierte cada ventana en un calentador. El aire acondicionado nunca alcanza.' },
-  { icon: Snowflake, title: 'Aires al máximo', text: 'Los equipos trabajan todo el día para compensar. El recibo lo refleja cada bimestre.' },
-  { icon: Sofa, title: 'Muebles y producto decolorados', text: 'Los rayos UV dañan tapicería, pisos y mercancía en exhibición.' },
+  { icon: ThermometerSun, title: 'Calor por el vidrio', text: 'Cada ventana es un calentador.' },
+  { icon: Snowflake, title: 'Aires al máximo', text: 'Y el recibo lo refleja.' },
+  { icon: Sofa, title: 'Todo se decolora', text: 'Muebles, pisos y mercancía.' },
 ]
 
 const benefits = [
-  { icon: Clock, title: 'Instalación en 1 día', text: 'Sin cerrar tu negocio y sin obra civil. Se pega sobre el vidrio que ya tienes.' },
-  { icon: Sun, title: 'Luz natural', text: 'Deja pasar la luz visible: el espacio sigue iluminado, solo que más fresco.' },
-  { icon: Shield, title: 'Vidrio más seguro', text: 'La película evita que el vidrio se astille si se rompe.' },
-  { icon: Leaf, title: 'Cero mantenimiento', text: 'Limpieza normal y 10 años de garantía. Sin costos extra.' },
+  { icon: Clock, title: 'En 1 día', text: 'Sin obra y sin cerrar.' },
+  { icon: Sun, title: 'Luz natural', text: 'Más fresco, igual de claro.' },
+  { icon: Shield, title: 'Vidrio más seguro', text: 'No se astilla.' },
+  { icon: Leaf, title: '10 años', text: 'De garantía.' },
 ]
 
 export default function PowerGlassPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-white text-navy">
       <SiteHeader />
       <main>
         <LandingHero
@@ -46,8 +46,9 @@ export default function PowerGlassPage() {
           eyebrow="Eficiencia · Power Glass"
           title="Menos calor por la ventana,"
           highlight="menos aire acondicionado."
-          lead="Película térmica que se pega sobre tu vidrio actual. Bloquea 92.6 % del calor infrarrojo y 97.7 % de los rayos UV, y deja pasar la luz."
-          bullets={['Hasta 5–8 °C más fresco junto a la ventana', 'Instalación en 1 día, sin cerrar', 'Garantía de 10 años']}
+          lead="Película térmica sobre tu vidrio actual. Bloquea 92.6 % del calor y 97.7 % de los rayos UV."
+          bullets={['Hasta 5–8 °C más fresco', 'Instalación en 1 día', 'Garantía de 10 años']}
+          photo="Foto: fachada con Power Glass instalado"
           aside={
             <CalculatorCard eyebrow="Calculadora" title="¿Cuánto ahorraría?">
               <PowerGlassCalculator />
@@ -58,15 +59,15 @@ export default function PowerGlassPage() {
         <ProofBar testimonial={{ quote: 'La terraza era inhabitable en la tarde. Con la película los clientes ya se sientan junto a la ventana y el aire no trabaja de más.', author: 'Nombre del cliente · Restaurante en Mérida' }} />
 
         <Section tone="muted">
-          <SectionHeading eyebrow="El problema" title="Tu negocio pierde dinero por las ventanas." text="Cambiar ventanas toma semanas, obra y cierre. Hay una forma más rápida." />
+          <SectionHeading eyebrow="El problema" title="Pierdes dinero por las ventanas." />
           <FeatureGrid items={problems} />
         </Section>
 
         <Section>
-          <SectionHeading eyebrow="Comparativa" title="Bloquea el calor, no la luz." text="Porcentaje de bloqueo de calor (IR) y rayos UV, y luz visible que deja pasar." />
-          <div className="mt-12 overflow-x-auto rounded-[1.5rem] border border-slate-200">
+          <SectionHeading eyebrow="Comparativa" title="Bloquea el calor, no la luz." />
+          <div className="mt-12 overflow-x-auto rounded-[3px] border border-line">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-slate-50 font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
+              <thead className="bg-cloud font-mono text-xs uppercase tracking-[0.14em] text-steel">
                 <tr>
                   <th className="px-6 py-4">Solución</th>
                   <th className="px-6 py-4">Bloquea calor (IR)</th>
@@ -76,7 +77,7 @@ export default function PowerGlassPage() {
               </thead>
               <tbody>
                 {comparison.map((row) => (
-                  <tr key={row.name} className={`border-t border-slate-200 ${row.highlight ? 'bg-sky-50 font-black text-slate-950' : 'text-slate-600'}`}>
+                  <tr key={row.name} className={`border-t border-line ${row.highlight ? 'bg-brand-50 font-bold text-navy' : 'text-steel'}`}>
                     <td className="px-6 py-4">{row.name}</td>
                     <td className="px-6 py-4">{row.ir}</td>
                     <td className="px-6 py-4">{row.uv}</td>
@@ -100,9 +101,9 @@ export default function PowerGlassPage() {
                 ['Inversión', '$36,000', '80 m² × $450'],
                 ['Recuperación', '4–5 meses', 'después, puro ahorro'],
               ].map(([label, value, note]) => (
-                <div key={label} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6">
+                <div key={label} className="rounded-[3px] border border-white/10 bg-white/[0.04] p-6">
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-white/50">{label}</p>
-                  <p className="mt-3 text-2xl font-black text-lime-300">{value}</p>
+                  <p className="font-display mt-3 text-2xl font-extrabold text-brand-soft">{value}</p>
                   <p className="mt-1 text-sm text-white/60">{note}</p>
                 </div>
               ))}
@@ -120,18 +121,18 @@ export default function PowerGlassPage() {
             <SectionHeading
               eyebrow="¿Nave o techos grandes?"
               title="Complementa con Power Coat."
-              text="Pintura térmica para techos que refleja 88.4 % del calor infrarrojo e impermeabiliza. Ventanas más techo: el combo para todo el edificio."
+              text="Pintura térmica para techos: refleja 88.4 % del calor e impermeabiliza."
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[1.5rem] border border-slate-200 bg-white p-7">
-                <Building2 className="h-9 w-9 text-sky-500" />
-                <h3 className="mt-6 text-xl font-black">Power Glass</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Ventanas y fachadas. Oficinas, restaurantes y hoteles.</p>
+              <div className="rounded-[3px] border border-line bg-white p-7">
+                <Building2 className="h-9 w-9 text-brand" />
+                <h3 className="font-display mt-6 text-xl font-extrabold">Power Glass</h3>
+                <p className="mt-2 text-sm leading-6 text-steel">Ventanas y fachadas.</p>
               </div>
-              <div className="rounded-[1.5rem] border border-slate-200 bg-white p-7">
-                <Paintbrush className="h-9 w-9 text-sky-500" />
-                <h3 className="mt-6 text-xl font-black">Power Coat</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Techos y láminas. Naves, almacenes y silos.</p>
+              <div className="rounded-[3px] border border-line bg-white p-7">
+                <Paintbrush className="h-9 w-9 text-brand" />
+                <h3 className="font-display mt-6 text-xl font-extrabold">Power Coat</h3>
+                <p className="mt-2 text-sm leading-6 text-steel">Techos y láminas.</p>
               </div>
             </div>
           </div>
@@ -141,10 +142,10 @@ export default function PowerGlassPage() {
           <SectionHeading eyebrow="Proceso" title="Tres pasos y listo." tone="dark" />
           <Steps
             items={[
-              { title: 'Visita gratis', text: 'Medimos tus ventanas y techos. Cotización en 24 horas.' },
-              { title: 'Instalación', text: 'De 1 a 3 días de trabajo, sin cerrar tu negocio.' },
-              { title: 'Ahorro', text: 'Lo notas desde el siguiente recibo.' },
-              { title: 'Garantía', text: '10 años de garantía en la película instalada.' },
+              { title: 'Visita gratis', text: 'Cotización en 24 h.' },
+              { title: 'Instalación', text: 'De 1 a 3 días.' },
+              { title: 'Ahorro', text: 'Desde el siguiente recibo.' },
+              { title: 'Garantía', text: '10 años.' },
             ]}
           />
         </Section>
@@ -157,7 +158,7 @@ export default function PowerGlassPage() {
           product="power-glass"
           origin="Landing Power Glass - formulario"
           title="Agenda tu visita gratis."
-          text="Medimos tus ventanas y te mandamos la cotización en 24 horas. Sin compromiso."
+          text="Medimos tus ventanas y te cotizamos en 24 horas."
         />
       </main>
       <SiteFooter />

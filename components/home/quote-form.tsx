@@ -7,7 +7,7 @@ import { products, productById, type ProductId } from '@/lib/products'
 import { SELECT_PRODUCT_EVENT, type SelectProductDetail } from './select-product'
 
 const fieldClass =
-  'h-12 rounded-xl border border-white/15 bg-white/8 px-4 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10'
+  'h-12 rounded-[2px] border border-white/15 bg-white/8 px-4 text-white outline-none transition placeholder:text-slate-500 focus:border-brand-soft focus:ring-4 focus:ring-brand-soft/10'
 
 const initialForm = { name: '', whatsapp: '', email: '', businessName: '', product: '' as ProductId | '' }
 
@@ -84,12 +84,12 @@ export function QuoteForm({ defaultProduct, origin = 'Home - formulario de cotiz
   return (
     <form className="grid gap-4" onSubmit={submit}>
       <label className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">¿Qué te interesa?</span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">¿Qué te interesa?</span>
         <select
           required
           value={form.product}
           onChange={(event) => update('product', event.target.value)}
-          className="h-12 rounded-xl border border-white/15 bg-slate-900 px-4 text-white outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10"
+          className="h-12 rounded-[2px] border border-white/15 bg-navy-2 px-4 text-white outline-none transition focus:border-brand-soft focus:ring-4 focus:ring-brand-soft/10"
         >
           <option value="">Elige una solución</option>
           {products.map((product) => (
@@ -101,37 +101,37 @@ export function QuoteForm({ defaultProduct, origin = 'Home - formulario de cotiz
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Nombre</span>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">Nombre</span>
           <input required value={form.name} onChange={(e) => update('name', e.target.value)} className={fieldClass} placeholder="Tu nombre" autoComplete="name" />
         </label>
         <label className="grid gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">WhatsApp</span>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">WhatsApp</span>
           <input required value={form.whatsapp} onChange={(e) => update('whatsapp', e.target.value)} className={fieldClass} placeholder="+52 ..." type="tel" autoComplete="tel" />
         </label>
       </div>
       <label className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Correo</span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">Correo</span>
         <input required value={form.email} onChange={(e) => update('email', e.target.value)} className={fieldClass} placeholder="tu@empresa.com" type="email" autoComplete="email" />
       </label>
       <label className="grid gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Empresa o negocio</span>
-        <input required value={form.businessName} onChange={(e) => update('businessName', e.target.value)} className={fieldClass} placeholder="Nombre del negocio" autoComplete="organization" />
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-mist">Empresa o negocio (opcional)</span>
+        <input value={form.businessName} onChange={(e) => update('businessName', e.target.value)} className={fieldClass} placeholder="Nombre del negocio" autoComplete="organization" />
       </label>
 
       {summary && (
-        <div className="rounded-xl border border-lime-300/30 bg-lime-300/10 px-4 py-3 text-sm text-lime-100">
+        <div className="rounded-[2px] border border-brand-soft/30 bg-brand-soft/10 px-4 py-3 text-sm text-brand-100">
           <span className="font-bold">Tu cálculo:</span> {summary}
         </div>
       )}
 
       {status === 'error' && (
-        <div className="rounded-xl border border-red-300/30 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100">{error}</div>
+        <div className="rounded-[2px] border border-red-300/30 bg-red-400/10 px-4 py-3 text-sm font-semibold text-red-100">{error}</div>
       )}
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="mt-1 inline-flex h-14 items-center justify-center rounded-xl bg-lime-300 text-base font-black text-slate-950 transition hover:bg-lime-200 disabled:opacity-70"
+        className="mt-1 inline-flex h-14 items-center justify-center rounded-[2px] bg-white font-display text-base font-bold text-navy transition hover:bg-brand-100 disabled:opacity-70"
       >
         {status === 'submitting' ? (
           <>

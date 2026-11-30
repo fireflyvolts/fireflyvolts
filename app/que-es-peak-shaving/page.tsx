@@ -127,17 +127,17 @@ const differences = [
 
 export default function PeakShavingGuidePage() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-white text-navy">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 md:px-8">
           <Link href="/" aria-label="Ir al inicio de Firefly Volts">
             <Logo />
           </Link>
           <Link
             href={diagnosticUrl}
-            className="inline-flex h-11 items-center rounded-xl bg-sky-500 px-4 text-sm font-black text-white transition hover:bg-sky-400"
+            className="font-display inline-flex h-11 items-center rounded-[2px] bg-brand px-4 text-sm font-extrabold text-white transition hover:bg-brand-soft"
           >
             <span className="sm:hidden">Diagnóstico</span>
             <span className="hidden sm:inline">Analizar mi recibo</span>
@@ -148,31 +148,31 @@ export default function PeakShavingGuidePage() {
 
       <main>
         <article>
-          <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+          <section className="relative overflow-hidden border-b border-line bg-white">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_12%,rgba(14,165,233,.18),transparent_32%),linear-gradient(to_right,rgba(14,165,233,.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,.04)_1px,transparent_1px)] bg-[size:auto,48px_48px,48px_48px]" />
             <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-              <nav aria-label="Migas de pan" className="text-sm font-semibold text-slate-500">
-                <Link href="/" className="hover:text-sky-600">Inicio</Link>
+              <nav aria-label="Migas de pan" className="text-sm font-semibold text-steel">
+                <Link href="/" className="hover:text-brand-ink">Inicio</Link>
                 <span className="mx-2">/</span>
                 <span>Guía de peak shaving</span>
               </nav>
               <div className="mt-9 max-w-4xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-ink">
                   <BatteryCharging className="h-4 w-4" />
                   Guía para empresas
                 </div>
-                <h1 className="mt-6 text-4xl font-black leading-[1.02] tracking-[-0.045em] md:text-7xl">
+                <h1 className="font-display mt-6 text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] md:text-7xl">
                   ¿Qué es el peak shaving y cómo reduce los picos de demanda?
                 </h1>
-                <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600 md:text-xl">
-                  El <strong className="text-slate-900">peak shaving</strong>, o recorte de picos, es una estrategia para limitar la potencia máxima que una empresa toma de la red. Con un sistema de baterías BESS, parte de la energía necesaria durante el pico puede venir del almacenamiento en lugar de solicitarse toda al mismo tiempo a la red eléctrica.
+                <p className="mt-7 max-w-3xl text-lg leading-8 text-steel md:text-xl">
+                  El <strong className="text-navy">peak shaving</strong>, o recorte de picos, es una estrategia para limitar la potencia máxima que una empresa toma de la red. Con un sistema de baterías BESS, parte de la energía necesaria durante el pico puede venir del almacenamiento en lugar de solicitarse toda al mismo tiempo a la red eléctrica.
                 </p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <Link href={diagnosticUrl} className="inline-flex h-13 items-center justify-center rounded-xl bg-sky-500 px-6 font-black text-white hover:bg-sky-400">
+                  <Link href={diagnosticUrl} className="font-display inline-flex h-13 items-center justify-center rounded-[2px] bg-brand px-6 font-extrabold text-white hover:bg-brand-soft">
                     Revisar si aplica en mi empresa
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
-                  <a href="#como-funciona" className="inline-flex h-13 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 font-bold text-slate-700 hover:border-sky-300 hover:text-sky-700">
+                  <a href="#como-funciona" className="inline-flex h-13 items-center justify-center rounded-[2px] border border-line bg-white px-6 font-bold text-ink hover:border-brand-300 hover:text-brand-ink">
                     Ver cómo funciona
                   </a>
                 </div>
@@ -180,21 +180,21 @@ export default function PeakShavingGuidePage() {
             </div>
           </section>
 
-          <section className="bg-slate-50 py-16 md:py-24">
+          <section className="bg-cloud py-16 md:py-24">
             <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.78fr_1.22fr] md:px-8">
               <aside className="md:sticky md:top-28 md:h-fit">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-600">Respuesta corta</p>
-                <h2 className="mt-3 text-3xl font-black tracking-tight">Recortar potencia, no apagar la operación.</h2>
+                <p className="font-display text-xs font-extrabold uppercase tracking-[0.18em] text-brand-ink">Respuesta corta</p>
+                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight">Recortar potencia, no apagar la operación.</h2>
               </aside>
-              <div className="space-y-6 text-lg leading-8 text-slate-700">
+              <div className="space-y-6 text-lg leading-8 text-ink">
                 <p>
                   En una instalación comercial o industrial, el consumo de energía no es constante. Motores, compresores, refrigeración, bombeo, climatización y otros equipos pueden coincidir durante algunos minutos y crear un pico de potencia.
                 </p>
                 <p>
                   Ese instante puede influir en componentes del recibo relacionados con la demanda. CFE explica, por ejemplo, que en la tarifa GDMTH la demanda máxima medida se determina mensualmente a partir de intervalos de 15 minutos. El peak shaving busca controlar precisamente esos momentos, sin exigir que el negocio detenga su actividad.
                 </p>
-                <div className="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
-                  <p className="font-black text-slate-950">La idea central:</p>
+                <div className="rounded-[3px] border border-brand-200 bg-white p-6 shadow-sm">
+                  <p className="font-display font-extrabold text-navy">La idea central:</p>
                   <p className="mt-2">si la carga de la empresa sube por encima de un límite, el BESS descarga y aporta la diferencia. La red ve un pico menor aunque la operación continúe.</p>
                 </div>
               </div>
@@ -203,8 +203,8 @@ export default function PeakShavingGuidePage() {
 
           <section id="como-funciona" className="scroll-mt-28 bg-white py-16 md:py-24">
             <div className="mx-auto max-w-6xl px-5 md:px-8">
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-sky-600">Cómo funciona</p>
-              <h2 className="mt-4 max-w-4xl text-4xl font-black tracking-[-0.035em] md:text-6xl">
+              <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-ink">Cómo funciona</p>
+              <h2 className="font-display mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] md:text-6xl">
                 Un BESS responde antes de que el pico se convierta en el nuevo máximo.
               </h2>
               <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -214,31 +214,31 @@ export default function PeakShavingGuidePage() {
                   { icon: Zap, title: '3. Descarga durante el pico', text: 'Cuando la carga supera el límite, la batería entrega potencia para cubrir la diferencia.' },
                   { icon: BatteryCharging, title: '4. Recupera energía', text: 'Cuando la demanda baja, el sistema vuelve a cargarse conforme a la estrategia operativa.' },
                 ].map((step) => (
-                  <div key={step.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                    <step.icon className="h-10 w-10 text-sky-500" />
-                    <h3 className="mt-7 text-2xl font-black">{step.title}</h3>
-                    <p className="mt-3 leading-7 text-slate-600">{step.text}</p>
+                  <div key={step.title} className="rounded-3xl border border-line bg-cloud p-7">
+                    <step.icon className="h-10 w-10 text-brand" />
+                    <h3 className="font-display mt-7 text-2xl font-extrabold">{step.title}</h3>
+                    <p className="mt-3 leading-7 text-steel">{step.text}</p>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="bg-[#061224] py-16 text-white md:py-24">
+          <section className="bg-navy py-16 text-white md:py-24">
             <div className="mx-auto max-w-6xl px-5 md:px-8">
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-lime-300">Un error común</p>
-              <h2 className="mt-4 max-w-4xl text-4xl font-black tracking-[-0.035em] md:text-6xl">
+              <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-soft">Un error común</p>
+              <h2 className="font-display mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] md:text-6xl">
                 Demanda máxima y consumo de energía no son lo mismo.
               </h2>
               <div className="mt-12 grid gap-5 md:grid-cols-2">
                 <div className="rounded-3xl border border-white/10 bg-white/[.06] p-8">
-                  <div className="font-mono text-sm font-black uppercase tracking-[0.16em] text-sky-400">kW · Potencia</div>
-                  <h3 className="mt-4 text-3xl font-black">Qué tan rápido usas energía</h3>
+                  <div className="font-display font-mono text-sm font-extrabold uppercase tracking-[0.16em] text-brand-soft">kW · Potencia</div>
+                  <h3 className="font-display mt-4 text-3xl font-extrabold">Qué tan rápido usas energía</h3>
                   <p className="mt-4 leading-8 text-white/65">Representa la carga instantánea o promedio en un intervalo. Los picos de demanda se expresan en kW.</p>
                 </div>
                 <div className="rounded-3xl border border-white/10 bg-white/[.06] p-8">
-                  <div className="font-mono text-sm font-black uppercase tracking-[0.16em] text-lime-300">kWh · Energía</div>
-                  <h3 className="mt-4 text-3xl font-black">Cuánta energía consumes</h3>
+                  <div className="font-display font-mono text-sm font-extrabold uppercase tracking-[0.16em] text-brand-soft">kWh · Energía</div>
+                  <h3 className="font-display mt-4 text-3xl font-extrabold">Cuánta energía consumes</h3>
                   <p className="mt-4 leading-8 text-white/65">Acumula el uso a lo largo del tiempo. Una empresa puede mantener un consumo parecido y aun así reducir su pico.</p>
                 </div>
               </div>
@@ -247,25 +247,25 @@ export default function PeakShavingGuidePage() {
 
           <section className="bg-white py-16 md:py-24">
             <div className="mx-auto max-w-6xl px-5 md:px-8">
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-sky-600">Servicios diferentes</p>
-              <h2 className="mt-4 max-w-4xl text-4xl font-black tracking-[-0.035em] md:text-5xl">Peak shaving, load shifting y respaldo pueden convivir, pero no son sinónimos.</h2>
+              <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-ink">Servicios diferentes</p>
+              <h2 className="font-display mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] md:text-5xl">Peak shaving, load shifting y respaldo pueden convivir, pero no son sinónimos.</h2>
               <div className="mt-12 grid gap-5 md:grid-cols-3">
                 {differences.map((item, index) => (
-                  <div key={item.title} className="rounded-3xl border border-slate-200 p-7">
-                    <span className="font-mono text-sm font-black text-sky-500">0{index + 1}</span>
-                    <h3 className="mt-6 text-2xl font-black">{item.title}</h3>
-                    <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                  <div key={item.title} className="rounded-3xl border border-line p-7">
+                    <span className="font-display font-mono text-sm font-extrabold text-brand">0{index + 1}</span>
+                    <h3 className="font-display mt-6 text-2xl font-extrabold">{item.title}</h3>
+                    <p className="mt-3 leading-7 text-steel">{item.text}</p>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="border-y border-slate-200 bg-slate-50 py-16 md:py-24">
+          <section className="border-y border-line bg-cloud py-16 md:py-24">
             <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:px-8">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.18em] text-sky-600">Cuándo vale la pena analizarlo</p>
-                <h2 className="mt-4 text-4xl font-black tracking-[-0.035em]">Señales de que tu operación puede tener una oportunidad.</h2>
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-ink">Cuándo vale la pena analizarlo</p>
+                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.035em]">Señales de que tu operación puede tener una oportunidad.</h2>
               </div>
               <div className="grid gap-4">
                 {[
@@ -275,9 +275,9 @@ export default function PeakShavingGuidePage() {
                   'No puedes detener la operación para evitar esos picos.',
                   'Quieres evaluar ahorro, respaldo o ambos dentro del mismo proyecto.',
                 ].map((signal) => (
-                  <div key={signal} className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-500" />
-                    <p className="font-semibold leading-7 text-slate-700">{signal}</p>
+                  <div key={signal} className="flex gap-3 rounded-[3px] border border-line bg-white p-5">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                    <p className="font-semibold leading-7 text-ink">{signal}</p>
                   </div>
                 ))}
               </div>
@@ -287,9 +287,9 @@ export default function PeakShavingGuidePage() {
           <section className="bg-white py-16 md:py-24">
             <div className="mx-auto max-w-6xl px-5 md:px-8">
               <div className="max-w-4xl">
-                <p className="text-sm font-black uppercase tracking-[0.18em] text-sky-600">Cómo se evalúa</p>
-                <h2 className="mt-4 text-4xl font-black tracking-[-0.035em] md:text-6xl">Un recibo permite filtrar. La curva de carga permite dimensionar.</h2>
-                <p className="mt-7 text-lg leading-8 text-slate-600">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-ink">Cómo se evalúa</p>
+                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.035em] md:text-6xl">Un recibo permite filtrar. La curva de carga permite dimensionar.</h2>
+                <p className="mt-7 text-lg leading-8 text-steel">
                   El análisis comienza con la tarifa, la demanda máxima y los cargos del recibo. Después se necesitan datos de intervalos para entender cuándo aparece el pico, cuánto dura y con qué frecuencia se repite. Con esa información se compara el ahorro potencial con la potencia, energía útil, degradación, eficiencia y costo del BESS.
                 </p>
               </div>
@@ -299,30 +299,30 @@ export default function PeakShavingGuidePage() {
                   { icon: LineChart, title: 'Curva de carga', text: 'Horario, duración, frecuencia y forma de los picos.' },
                   { icon: ShieldCheck, title: 'Modelo técnico-financiero', text: 'Dimensionamiento, estrategia, inversión y desempeño esperado.' },
                 ].map((item) => (
-                  <div key={item.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                    <item.icon className="h-9 w-9 text-sky-500" />
-                    <h3 className="mt-6 text-xl font-black">{item.title}</h3>
-                    <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                  <div key={item.title} className="rounded-3xl border border-line bg-cloud p-7">
+                    <item.icon className="h-9 w-9 text-brand" />
+                    <h3 className="font-display mt-6 text-xl font-extrabold">{item.title}</h3>
+                    <p className="mt-3 leading-7 text-steel">{item.text}</p>
                   </div>
                 ))}
               </div>
-              <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
+              <p className="mt-8 rounded-[3px] border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
                 No existe un porcentaje universal de ahorro. El resultado depende de cada centro de carga y debe validarse antes de contratar un sistema.
               </p>
             </div>
           </section>
 
-          <section className="bg-slate-50 py-16 md:py-24">
+          <section className="bg-cloud py-16 md:py-24">
             <div className="mx-auto max-w-4xl px-5 md:px-8">
-              <p className="text-sm font-black uppercase tracking-[0.18em] text-sky-600">Preguntas frecuentes</p>
-              <h2 className="mt-4 text-4xl font-black tracking-[-0.035em] md:text-5xl">Dudas sobre peak shaving</h2>
-              <div className="mt-10 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-6 md:px-8">
+              <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-ink">Preguntas frecuentes</p>
+              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.035em] md:text-5xl">Dudas sobre peak shaving</h2>
+              <div className="mt-10 divide-y divide-slate-200 rounded-3xl border border-line bg-white px-6 md:px-8">
                 {faqs.map((faq) => (
                   <details key={faq.question} className="group py-6">
-                    <summary className="cursor-pointer list-none pr-8 text-lg font-black text-slate-950 marker:content-none">
+                    <summary className="font-display cursor-pointer list-none pr-8 text-lg font-extrabold text-navy marker:content-none">
                       {faq.question}
                     </summary>
-                    <p className="mt-4 max-w-3xl leading-7 text-slate-600">{faq.answer}</p>
+                    <p className="mt-4 max-w-3xl leading-7 text-steel">{faq.answer}</p>
                   </details>
                 ))}
               </div>
@@ -331,23 +331,23 @@ export default function PeakShavingGuidePage() {
 
           <section className="bg-white py-12">
             <div className="mx-auto max-w-4xl px-5 md:px-8">
-              <h2 className="text-xl font-black">Fuentes para profundizar</h2>
-              <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
-                <li><a className="font-semibold text-sky-700 underline decoration-sky-200 underline-offset-4" href="https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCREIndustria/Tarifas/GranDemandaMTH.aspx" target="_blank" rel="noreferrer">CFE: tarifa Gran Demanda en Media Tensión Horaria (GDMTH)</a></li>
-                <li><a className="font-semibold text-sky-700 underline decoration-sky-200 underline-offset-4" href="https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/GranDemandaBT.aspx/1000" target="_blank" rel="noreferrer">CFE: tarifa Gran Demanda en Baja Tensión (GDBT)</a></li>
-                <li><a className="font-semibold text-sky-700 underline decoration-sky-200 underline-offset-4" href="https://www.energy.gov/sites/default/files/2024-01/bess-evaluation-method.pdf" target="_blank" rel="noreferrer">U.S. Department of Energy: método de evaluación de sistemas BESS</a></li>
+              <h2 className="font-display text-xl font-extrabold">Fuentes para profundizar</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-steel">
+                <li><a className="font-semibold text-brand-ink underline decoration-brand-200 underline-offset-4" href="https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCREIndustria/Tarifas/GranDemandaMTH.aspx" target="_blank" rel="noreferrer">CFE: tarifa Gran Demanda en Media Tensión Horaria (GDMTH)</a></li>
+                <li><a className="font-semibold text-brand-ink underline decoration-brand-200 underline-offset-4" href="https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRENegocio/Tarifas/GranDemandaBT.aspx/1000" target="_blank" rel="noreferrer">CFE: tarifa Gran Demanda en Baja Tensión (GDBT)</a></li>
+                <li><a className="font-semibold text-brand-ink underline decoration-brand-200 underline-offset-4" href="https://www.energy.gov/sites/default/files/2024-01/bess-evaluation-method.pdf" target="_blank" rel="noreferrer">U.S. Department of Energy: método de evaluación de sistemas BESS</a></li>
               </ul>
             </div>
           </section>
         </article>
 
-        <section className="relative overflow-hidden bg-[#061224] py-16 text-white md:py-24">
+        <section className="relative overflow-hidden bg-navy py-16 text-white md:py-24">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(132,204,22,.14),transparent_28%),linear-gradient(to_right,rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:auto,48px_48px,48px_48px]" />
           <div className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-lime-300">Del concepto a tus números</p>
-            <h2 className="mx-auto mt-4 max-w-4xl text-4xl font-black tracking-[-0.035em] md:text-6xl">El primer diagnóstico empieza con tu recibo.</h2>
+            <p className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-brand-soft">Del concepto a tus números</p>
+            <h2 className="font-display mx-auto mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] md:text-6xl">El primer diagnóstico empieza con tu recibo.</h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/65">Revisamos la tarifa, los cargos y la demanda para decirte si vale la pena avanzar a una medición detallada.</p>
-            <Link href={diagnosticUrl} className="mt-9 inline-flex h-14 items-center rounded-xl bg-lime-300 px-7 font-black text-slate-950 hover:bg-lime-200">
+            <Link href={diagnosticUrl} className="font-display mt-9 inline-flex h-14 items-center rounded-[2px] bg-brand-soft px-7 font-extrabold text-navy hover:bg-brand-200">
               Analizar mi recibo sin costo
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
@@ -355,12 +355,12 @@ export default function PeakShavingGuidePage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-10">
+      <footer className="border-t border-line bg-white py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8">
           <Logo />
-          <div className="flex flex-wrap gap-5 text-sm font-semibold text-slate-600">
-            <Link href="/bess" className="hover:text-sky-600">Soluciones BESS</Link>
-            <a href="mailto:ventas@fireflyvolts.com" className="hover:text-sky-600">ventas@fireflyvolts.com</a>
+          <div className="flex flex-wrap gap-5 text-sm font-semibold text-steel">
+            <Link href="/bess" className="hover:text-brand-ink">Soluciones BESS</Link>
+            <a href="mailto:ventas@fireflyvolts.com" className="hover:text-brand-ink">ventas@fireflyvolts.com</a>
           </div>
         </div>
       </footer>
